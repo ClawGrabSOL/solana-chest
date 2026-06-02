@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Free Solana!</title>
+<title>Free Stocks!</title>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="The Solana Chest - free SOL on Solana mainnet. Solve the captcha, claim 0.005 SOL.">
+<meta name="description" content="The Free Stock Faucet - claim free fractional shares of AAPL, NVDA, or MSFT. Solve the captcha and drop your wallet.">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
 <style>
@@ -17,7 +17,7 @@
     color: #000;
   }
   h1 {
-    color: #9945FF;
+    color: #1a7f37;
     font-size: 48px;
     margin: 0 0 20px 0;
     font-weight: normal;
@@ -28,10 +28,10 @@
     color: #000;
   }
   a {
-    color: #14F195;
+    color: #c25700;
   }
   a:visited {
-    color: #14F195;
+    color: #c25700;
   }
   p {
     margin: 10px 0;
@@ -50,7 +50,7 @@
   #sidebar b {
     font-size: 14px;
   }
-  #chest-img {
+  #faucet-img {
     width: 120px;
     margin-bottom: 15px;
     display: block;
@@ -62,12 +62,12 @@
     font-size: 14px;
     padding: 3px;
     border: 1px solid #999;
-    width: 380px;
+    width: 420px;
     max-width: 100%;
     font-family: Georgia, serif;
   }
   input[type="text"]:focus {
-    outline: 1px solid #9945FF;
+    outline: 1px solid #1a7f37;
   }
   button {
     font-size: 14px;
@@ -129,35 +129,86 @@
     padding: 2px 4px;
     word-break: break-all;
   }
+  .stock-picker {
+    margin: 15px 0;
+  }
+  .stock-option {
+    display: inline-block;
+    margin-right: 8px;
+    margin-bottom: 6px;
+    padding: 6px 14px;
+    border: 2px solid #c0c0c0;
+    background: #f8f8f8;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: Georgia, serif;
+    user-select: none;
+  }
+  .stock-option:hover {
+    border-color: #888;
+    background: #efefef;
+  }
+  .stock-option.selected {
+    border-color: #1a7f37;
+    background: #e6f4ea;
+    color: #1a7f37;
+  }
+  .stock-option .stock-name {
+    font-size: 11px;
+    font-weight: normal;
+    color: #666;
+    display: block;
+    margin-top: 2px;
+  }
+  .stock-option.selected .stock-name {
+    color: #1a7f37;
+  }
+  .wallet-block {
+    margin: 12px 0;
+  }
+  .wallet-block label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .wallet-hint {
+    font-size: 11px;
+    color: #777;
+    margin-left: 4px;
+    font-weight: normal;
+  }
 </style>
 </head>
 <body>
 
 <div id="container">
   <div id="sidebar">
-    <img id="chest-img" src="logo.png" alt="Solana Chest">
+    <img id="faucet-img" src="logo.png" alt="Stock Faucet">
 
     <p>
-      <b><span id="balance">...</span> SOL</b><br>
-      available
+      <b>Available:</b><br>
+      AAPL: <span id="bal-aapl">...</span><br>
+      NVDA: <span id="bal-nvda">...</span><br>
+      MSFT: <span id="bal-msft">...</span>
     </p>
 
     <p>
       <b>Other Sites:</b><br>
-      <a href="https://solana.com">Solana.com</a><br>
       <a href="https://phantom.app">Phantom Wallet</a><br>
-      <a href="https://solscan.io">Solscan</a>
+      <a href="https://metamask.io">MetaMask</a><br>
+      <a href="https://robinhood.com">Robinhood</a>
     </p>
   </div>
 
   <div id="main">
-    <h1>Free Solana!</h1>
+    <h1>Free Stocks!</h1>
 
-    <h2>Get Solana from the Solana Chest</h2>
+    <h2>Get Free Stocks from the Stock Faucet</h2>
 
     <p>
-      I'm giving away <b>0.005 SOL</b> per visitor; just solve the "captcha"
-      then enter your Solana Receiving address and press Open Chest:
+      I'm giving away free fractional shares of <b>Apple, Nvidia, or Microsoft</b>
+      to every visitor. Solve the "captcha", pick your stock, drop your wallet,
+      and press <i>Get Stock</i>:
     </p>
 
     <div id="form-state">
@@ -167,50 +218,76 @@
         <button onclick="newCaptcha()" title="New question">new</button>
       </div>
 
-      <p>
-        Your Solana Address:<br>
-        <input type="text" id="wallet" placeholder="Enter your Solana address" autocomplete="off">
-      </p>
+      <p><b>Pick your stock:</b></p>
+      <div class="stock-picker" id="stock-picker">
+        <div class="stock-option selected" data-ticker="AAPL" onclick="pickStock(this)">
+          AAPL<span class="stock-name">Apple</span>
+        </div>
+        <div class="stock-option" data-ticker="NVDA" onclick="pickStock(this)">
+          NVDA<span class="stock-name">Nvidia</span>
+        </div>
+        <div class="stock-option" data-ticker="MSFT" onclick="pickStock(this)">
+          MSFT<span class="stock-name">Microsoft</span>
+        </div>
+      </div>
+
+      <div class="wallet-block">
+        <label>Your Solana Address: <span class="wallet-hint">(optional if ETH provided)</span></label>
+        <input type="text" id="wallet-sol" placeholder="Solana address starting with a letter or number" autocomplete="off">
+      </div>
+
+      <div class="wallet-block">
+        <label>Your Ethereum Address: <span class="wallet-hint">(optional if SOL provided)</span></label>
+        <input type="text" id="wallet-eth" placeholder="0x..." autocomplete="off">
+      </div>
 
       <p>
-        <button id="claim-btn" onclick="claim()">Open Chest</button>
+        <button id="claim-btn" onclick="claim()">Get Stock</button>
       </p>
     </div>
 
     <div id="loading-state" style="display:none">
-      <p><b>Opening the chest...</b></p>
+      <p><b>Dispensing your stock...</b></p>
     </div>
 
     <div id="success-state" style="display:none">
-      <p id="message">0.005 SOL sent!</p>
-      <p>Sent to: <code id="success-wallet"></code></p>
+      <p id="message">Sent!</p>
+      <p>Stock: <code id="success-stock"></code></p>
+      <p>Wallet: <code id="success-wallet"></code></p>
       <p>Transaction: <a id="tx-link" class="tx-link" href="#" target="_blank"></a></p>
       <p><button onclick="resetForm()">Back</button> <small>(10 minute cooldown)</small></p>
     </div>
 
     <p id="error-msg" style="color:red;font-weight:bold;display:none"></p>
 
-    <h2>What is Solana?</h2>
+    <h2>What stocks can I get?</h2>
     <p>
-      Solana is a high-performance blockchain. It's fast, cheap, and used by millions of people worldwide.
-      Visit the <a href="https://solana.com" target="_blank">Solana.com</a> website for all the geeky details.
+      Three of the world's most valuable companies, in tokenized form:
+      <b>Apple (AAPL)</b>, <b>Nvidia (NVDA)</b>, and <b>Microsoft (MSFT)</b>.
+      Stocks are issued as on-chain tokenized shares and settle to your Solana or
+      Ethereum wallet directly.
     </p>
 
-    <h2>How do I get a Solana Receiving Address?</h2>
+    <h2>How do I get a Receiving Address?</h2>
     <p>
-      Download and install a wallet like <a href="https://phantom.app" target="_blank">Phantom</a>.
-      Your wallet address will be shown at the top - it's a long string starting with a letter or number.
+      For Solana, download <a href="https://phantom.app" target="_blank">Phantom</a>.
+      For Ethereum, download <a href="https://metamask.io" target="_blank">MetaMask</a>.
+      Your wallet address is shown at the top of the app - it's a long string. You only
+      need <i>one</i> of the two; we'll send your stock to whichever you provide.
     </p>
 
-    <h2>I've got Solana; how can I help?</h2>
+    <h2>I want to help; how can I refill the faucet?</h2>
     <p>
-      Send SOL to the chest at address <span class="deposit-addr">3gqPgKMapxsh85ssnhfdcYEZHwhbtaeGoiE8V5KjeWfS</span>
-      and they'll be given away. It may take up to 30 minutes for your donation to be added to the amount available.
+      Send SOL or stock tokens to the faucet at
+      <span class="deposit-addr">3gqPgKMapxsh85ssnhfdcYEZHwhbtaeGoiE8V5KjeWfS</span>
+      and they'll be given away. It may take up to 30 minutes for your donation to
+      reflect in the available amounts.
     </p>
 
     <h2>What's the catch?</h2>
     <p>
-      No catch - I want Solana to be successful, so I created this little service to give you a few coins to start with.
+      No catch - I want everyone to own a piece of the market, so I built this
+      little service to give you a starter share for free.
     </p>
 
     <p>
@@ -221,9 +298,10 @@
 
 <script>
 let captchaAnswer = 0;
+let selectedStock = 'AAPL';
 
 newCaptcha();
-fetchBalance();
+fetchBalances();
 
 function newCaptcha() {
   const a = Math.floor(Math.random() * 12) + 1;
@@ -235,6 +313,12 @@ function newCaptcha() {
   document.getElementById('captcha-question').textContent =
     qa + ' ' + (useAdd ? '+' : '-') + ' ' + qb + ' = ?';
   document.getElementById('captcha-answer').value = '';
+}
+
+function pickStock(el) {
+  document.querySelectorAll('.stock-option').forEach(n => n.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedStock = el.dataset.ticker;
 }
 
 function setState(s) {
@@ -255,18 +339,33 @@ function hideError() {
 
 function resetForm() {
   setState('form');
-  document.getElementById('wallet').value = '';
+  document.getElementById('wallet-sol').value = '';
+  document.getElementById('wallet-eth').value = '';
   hideError();
   newCaptcha();
 }
 
+function isValidSol(v) {
+  return v && v.length >= 32 && v.length <= 44 && /^[1-9A-HJ-NP-Za-km-z]+$/.test(v);
+}
+function isValidEth(v) {
+  return v && /^0x[a-fA-F0-9]{40}$/.test(v);
+}
+
 async function claim() {
   hideError();
-  const wallet = document.getElementById('wallet').value.trim();
+  const sol = document.getElementById('wallet-sol').value.trim();
+  const eth = document.getElementById('wallet-eth').value.trim();
   const ans = parseInt(document.getElementById('captcha-answer').value);
 
-  if (!wallet || wallet.length < 32 || wallet.length > 44 || !/^[1-9A-HJ-NP-Za-km-z]+$/.test(wallet)) {
-    return showError('Please enter a valid Solana address.');
+  if (!sol && !eth) {
+    return showError('Please enter a Solana or Ethereum wallet address.');
+  }
+  if (sol && !isValidSol(sol)) {
+    return showError('That Solana address looks invalid.');
+  }
+  if (eth && !isValidEth(eth)) {
+    return showError('That Ethereum address looks invalid (must start with 0x).');
   }
   if (isNaN(ans) || ans !== captchaAnswer) {
     showError('Wrong captcha answer. Try again.');
@@ -280,7 +379,13 @@ async function claim() {
     const res = await fetch('/api/claim', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ wallet, amount: 0.005, captcha: ans, captchaAnswer })
+      body: JSON.stringify({
+        stock: selectedStock,
+        walletSol: sol || null,
+        walletEth: eth || null,
+        captcha: ans,
+        captchaAnswer
+      })
     });
     const data = await res.json();
 
@@ -292,11 +397,13 @@ async function claim() {
     }
 
     setState('success');
-    document.getElementById('success-wallet').textContent = wallet;
+    document.getElementById('success-stock').textContent =
+      (data.amount ? data.amount + ' ' : '') + selectedStock;
+    document.getElementById('success-wallet').textContent = data.wallet || sol || eth;
     const link = document.getElementById('tx-link');
-    link.href = 'https://solscan.io/tx/' + data.signature;
-    link.textContent = data.signature;
-    fetchBalance();
+    link.href = data.explorerUrl || '#';
+    link.textContent = data.signature || data.txHash || 'View transaction';
+    fetchBalances();
   } catch (e) {
     setState('form');
     showError('Connection error. Please try again.');
@@ -304,17 +411,17 @@ async function claim() {
   }
 }
 
-async function fetchBalance() {
+async function fetchBalances() {
   try {
     const r = await fetch('/api/balance');
     const d = await r.json();
-    if (typeof d.balance === 'number') {
-      document.getElementById('balance').textContent = d.balance.toFixed(4);
-    } else {
-      document.getElementById('balance').textContent = '?';
-    }
+    document.getElementById('bal-aapl').textContent = (d.aapl != null) ? d.aapl : '?';
+    document.getElementById('bal-nvda').textContent = (d.nvda != null) ? d.nvda : '?';
+    document.getElementById('bal-msft').textContent = (d.msft != null) ? d.msft : '?';
   } catch {
-    document.getElementById('balance').textContent = '?';
+    document.getElementById('bal-aapl').textContent = '?';
+    document.getElementById('bal-nvda').textContent = '?';
+    document.getElementById('bal-msft').textContent = '?';
   }
 }
 </script>
