@@ -1,0 +1,10 @@
+{
+  "name": "solana-chest",
+  "version": "1.0.0",
+  "description": "Solana Chest — free SOL on Solana mainnet",
+  "private": true,
+  "dependencies": {
+    "@solana/web3.js": "^1.95.0",
+    "bs58": "^5.0.0"
+  }
+}
