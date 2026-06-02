@@ -1,538 +1,277 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Solana Chest — Free SOL</title>
-<meta name="description" content="Open the Solana Chest for free SOL. Solve the captcha, claim 0.001 SOL on Solana mainnet."/>
-<link rel="icon" href="logo.png" type="image/png"/>
-<link rel="apple-touch-icon" href="logo.png"/>
+<title>Free Solana!</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="The Solana Chest - free SOL on Solana mainnet. Solve the captcha, claim 0.005 SOL.">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-
-:root{
-  --bg:#0f0a06;
-  --bg-2:#1a1108;
-  --panel:#1f1610;
-  --panel-2:#2a1d12;
-  --line:#3a2818;
-  --gold:#d4a24a;
-  --gold-2:#f3c876;
-  --gold-soft:#3a2a14;
-  --ink:#f5e9d4;
-  --ink-mid:#b9a489;
-  --ink-dim:#7a6750;
-  --green:#22c55e;
-  --red:#ef4444;
-}
-
-body{
-  font-family:'Inter',sans-serif;
-  background:
-    radial-gradient(1200px 600px at 50% -100px, #2a1a0c 0%, transparent 60%),
-    radial-gradient(800px 500px at 90% 100%, #1a0f06 0%, transparent 60%),
-    var(--bg);
-  color:var(--ink);
-  min-height:100vh;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-}
-
-/* NAV */
-nav{
-  width:100%;
-  background:rgba(15,10,6,0.85);
-  backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line);
-  padding:0 32px;
-  height:64px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  position:sticky;top:0;z-index:50;
-}
-
-.nav-brand{
-  display:flex;align-items:center;gap:12px;
-  font-weight:800;font-size:17px;
-  color:var(--ink);
-  letter-spacing:0.3px;
-}
-.nav-brand img{height:34px;filter:drop-shadow(0 2px 8px rgba(212,162,74,0.4))}
-
-.nav-right{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-mid)}
-
-.net-badge{
-  background:rgba(34,197,94,0.12);
-  color:var(--green);
-  border:1px solid rgba(34,197,94,0.3);
-  border-radius:100px;
-  padding:4px 11px;
-  font-size:12px;font-weight:500;
-  display:flex;align-items:center;gap:6px;
-}
-.net-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
-
-/* PAGE */
-.page{width:100%;max-width:500px;padding:48px 24px;flex:1}
-
-/* HERO */
-.hero{text-align:center;margin-bottom:32px}
-
-.hero-logo{
-  width:120px;height:120px;
-  object-fit:contain;
-  margin:0 auto 20px;
-  display:block;
-  cursor:pointer;
-  transition:transform 0.3s cubic-bezier(.34,1.56,.64,1);
-  filter:drop-shadow(0 12px 32px rgba(212,162,74,0.35));
-}
-.hero-logo:hover{transform:scale(1.05) rotate(-2deg)}
-.hero-logo:active{transform:scale(0.95) rotate(-8deg)}
-
-.pill{
-  display:inline-block;
-  background:linear-gradient(135deg, var(--gold-soft), transparent);
-  border:1px solid var(--gold);
-  color:var(--gold-2);
-  border-radius:100px;
-  padding:4px 14px;
-  font-size:11px;font-weight:600;
-  letter-spacing:1.5px;text-transform:uppercase;
-  margin-bottom:14px;
-}
-
-.hero h1{
-  font-size:34px;font-weight:800;
-  color:var(--ink);
-  margin-bottom:8px;
-  letter-spacing:-0.5px;
-}
-.hero h1 .gold{
-  background:linear-gradient(135deg, var(--gold-2), var(--gold));
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-
-.hero p{font-size:14px;color:var(--ink-mid);line-height:1.6;max-width:380px;margin:0 auto}
-
-.hero-amount{
-  display:inline-block;
-  background:linear-gradient(135deg, var(--gold-soft), rgba(212,162,74,0.1));
-  color:var(--gold-2);
-  border:1px solid var(--gold);
-  border-radius:10px;
-  padding:8px 18px;
-  font-size:16px;font-weight:700;
-  margin:14px 0 6px;
-  letter-spacing:0.3px;
-}
-
-/* CARD */
-.card{
-  background:linear-gradient(180deg, var(--panel), var(--panel-2));
-  border:1px solid var(--line);
-  border-radius:18px;
-  padding:28px;
-  box-shadow:0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.04);
-}
-
-/* FORM */
-.field{margin-bottom:18px}
-.field label{
-  display:block;
-  font-size:12px;font-weight:600;
-  color:var(--ink-mid);
-  margin-bottom:8px;
-  letter-spacing:0.5px;text-transform:uppercase;
-}
-.field input{
-  width:100%;
-  background:var(--bg-2);
-  border:1px solid var(--line);
-  border-radius:10px;
-  padding:13px 15px;
-  font-family:'Inter',sans-serif;
-  font-size:14px;color:var(--ink);
-  outline:none;
-  transition:border-color 0.15s, box-shadow 0.15s;
-}
-.field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,162,74,0.15)}
-.field input.valid{border-color:var(--green)}
-.field input.error{border-color:var(--red)}
-.field input::placeholder{color:var(--ink-dim)}
-
-/* CAPTCHA */
-.captcha-row{display:flex;align-items:center;gap:10px}
-.captcha-q{
-  flex:1;
-  background:var(--bg-2);
-  border:1px solid var(--line);
-  border-radius:10px;
-  padding:13px 16px;
-  font-size:18px;font-weight:700;
-  color:var(--gold-2);
-  letter-spacing:2px;text-align:center;user-select:none;
-}
-.captcha-ans{
-  width:90px;
-  background:var(--bg-2);
-  border:1px solid var(--line);
-  border-radius:10px;
-  padding:13px;
-  font-family:'Inter',sans-serif;
-  font-size:16px;font-weight:600;color:var(--ink);
-  outline:none;text-align:center;
-  transition:border-color 0.15s, box-shadow 0.15s;
-}
-.captcha-ans:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,162,74,0.15)}
-.refresh-btn{
-  width:44px;height:44px;
-  border-radius:10px;
-  background:var(--bg-2);
-  border:1px solid var(--line);
-  cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
-  font-size:18px;color:var(--ink-mid);
-  transition:all 0.15s;flex-shrink:0;
-}
-.refresh-btn:hover{background:var(--gold-soft);color:var(--gold-2);border-color:var(--gold)}
-
-/* OPEN BTN */
-.claim-btn{
-  width:100%;
-  background:linear-gradient(135deg, var(--gold-2), var(--gold));
-  color:#1a0f06;
-  border:none;
-  border-radius:12px;
-  padding:15px;
-  font-family:'Inter',sans-serif;
-  font-size:15px;font-weight:800;
-  letter-spacing:0.3px;
-  cursor:pointer;
-  transition:all 0.15s;
-  margin-top:4px;
-  display:flex;align-items:center;justify-content:center;gap:8px;
-  box-shadow:0 6px 20px rgba(212,162,74,0.25), inset 0 1px 0 rgba(255,255,255,0.3);
-}
-.claim-btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(212,162,74,0.4), inset 0 1px 0 rgba(255,255,255,0.3)}
-.claim-btn:active{transform:translateY(0) scale(0.99)}
-.claim-btn:disabled{background:var(--line);color:var(--ink-dim);cursor:not-allowed;box-shadow:none;transform:none}
-
-/* ERROR */
-.error-text{
-  display:none;
-  font-size:12px;color:var(--red);
-  margin-top:12px;
-  padding:9px 12px;
-  background:rgba(239,68,68,0.08);
-  border:1px solid rgba(239,68,68,0.3);
-  border-radius:8px;
-  text-align:center;
-}
-.error-text.show{display:block}
-
-/* LOADING */
-.loading-state{display:none;text-align:center;padding:16px 0 4px}
-.loading-state.show{display:block}
-.spinner{
-  width:32px;height:32px;
-  border:3px solid var(--line);
-  border-top-color:var(--gold);
-  border-radius:50%;
-  animation:spin 0.7s linear infinite;
-  margin:0 auto 12px;
-}
-@keyframes spin{to{transform:rotate(360deg)}}
-.loading-state p{font-size:13px;color:var(--ink-mid)}
-
-/* SUCCESS */
-.success-state{display:none;text-align:center}
-.success-state.show{display:block}
-.success-icon{
-  width:64px;height:64px;
-  background:linear-gradient(135deg, var(--gold-soft), rgba(212,162,74,0.1));
-  border:1px solid var(--gold);
-  border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  font-size:28px;color:var(--gold-2);
-  margin:0 auto 14px;
-}
-.success-state h3{font-size:20px;font-weight:700;color:var(--ink);margin-bottom:6px}
-.success-state p{font-size:13px;color:var(--ink-mid);margin-bottom:14px}
-.tx-link{
-  display:inline-block;
-  background:var(--bg-2);
-  border:1px solid var(--line);
-  border-radius:8px;
-  padding:9px 14px;
-  font-size:11px;color:var(--gold-2);
-  text-decoration:none;
-  word-break:break-all;text-align:left;
-  width:100%;
-  transition:border-color 0.15s;
-}
-.tx-link:hover{border-color:var(--gold)}
-.claim-again-btn{
-  width:100%;
-  background:transparent;
-  border:1px solid var(--line);
-  border-radius:10px;
-  padding:12px;
-  font-family:'Inter',sans-serif;
-  font-size:13px;font-weight:500;color:var(--ink-mid);
-  cursor:pointer;margin-top:12px;
-  transition:all 0.15s;
-}
-.claim-again-btn:hover{background:var(--bg-2);color:var(--ink)}
-
-/* STATS */
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
-.stat-box{
-  background:linear-gradient(180deg, var(--panel), var(--panel-2));
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:18px;text-align:center;
-}
-.stat-box .val{font-size:24px;font-weight:800;color:var(--gold-2);margin-bottom:4px;letter-spacing:-0.3px}
-.stat-box .lbl{font-size:11px;color:var(--ink-dim);font-weight:600;letter-spacing:0.5px;text-transform:uppercase}
-
-/* DEPOSIT */
-.deposit{margin-top:16px}
-.deposit-header{
-  font-size:11px;font-weight:700;color:var(--ink-dim);
-  text-transform:uppercase;letter-spacing:1.2px;margin-bottom:8px;padding-left:2px;
-}
-.deposit-card{
-  background:linear-gradient(180deg, var(--panel), var(--panel-2));
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:14px 16px;
-  display:flex;align-items:center;gap:10px;
-}
-.deposit-addr{
-  flex:1;color:var(--ink-mid);
-  font-size:12px;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-  font-family:'SF Mono','Menlo',monospace;
-}
-.deposit-copy{
-  background:var(--gold-soft);
-  border:1px solid var(--gold);
-  border-radius:8px;
-  padding:6px 12px;
-  font-size:11px;font-weight:600;
-  color:var(--gold-2);
-  cursor:pointer;
-  font-family:'Inter',sans-serif;
-  transition:all 0.15s;
-  flex-shrink:0;
-}
-.deposit-copy:hover{background:var(--gold);color:#1a0f06}
-
-/* RECENT */
-.recent{margin-top:20px}
-.recent-header{
-  font-size:11px;font-weight:700;color:var(--ink-dim);
-  text-transform:uppercase;letter-spacing:1.2px;margin-bottom:8px;padding-left:2px;
-}
-.recent-list{
-  background:linear-gradient(180deg, var(--panel), var(--panel-2));
-  border:1px solid var(--line);
-  border-radius:12px;overflow:hidden;
-}
-.recent-item{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:11px 14px;
-  border-bottom:1px solid var(--line);
-  font-size:12px;gap:8px;
-}
-.recent-item:last-child{border-bottom:none}
-.recent-wallet{color:var(--ink-mid);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:'SF Mono','Menlo',monospace}
-.recent-sol{font-weight:700;color:var(--gold-2);flex-shrink:0}
-.recent-time{color:var(--ink-dim);flex-shrink:0;font-size:11px}
-
-/* TOAST */
-.toast{
-  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
-  background:var(--panel-2);
-  border:1px solid var(--gold);
-  color:var(--gold-2);
-  border-radius:10px;padding:10px 18px;
-  font-size:13px;font-weight:600;
-  opacity:0;pointer-events:none;
-  transition:all 0.25s;
-  z-index:100;
-  box-shadow:0 8px 24px rgba(0,0,0,0.4);
-}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
-/* FOOTER */
-footer{
-  padding:24px;text-align:center;
-  font-size:12px;color:var(--ink-dim);
-  border-top:1px solid var(--line);
-  width:100%;margin-top:auto;
-}
-footer a{color:var(--ink-mid);text-decoration:none}
-footer a:hover{color:var(--gold-2)}
-.divider{margin:4px 0;color:var(--line)}
-
-@media (max-width:520px){
-  .hero h1{font-size:28px}
-  nav{padding:0 18px}
-  .page{padding:32px 18px}
-}
+  body {
+    font-family: Georgia, serif;
+    font-size: 14px;
+    margin: 0;
+    padding: 20px;
+    background: #fff;
+    color: #000;
+  }
+  h1 {
+    color: #9945FF;
+    font-size: 48px;
+    margin: 0 0 20px 0;
+    font-weight: normal;
+  }
+  h2 {
+    font-size: 18px;
+    margin: 25px 0 10px 0;
+    color: #000;
+  }
+  a {
+    color: #14F195;
+  }
+  a:visited {
+    color: #14F195;
+  }
+  p {
+    margin: 10px 0;
+    line-height: 1.5;
+  }
+  #container {
+    display: flex;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  #sidebar {
+    width: 140px;
+    padding-right: 20px;
+    font-size: 13px;
+  }
+  #sidebar b {
+    font-size: 14px;
+  }
+  #chest-img {
+    width: 120px;
+    margin-bottom: 15px;
+    display: block;
+  }
+  #main {
+    flex: 1;
+  }
+  input[type="text"] {
+    font-size: 14px;
+    padding: 3px;
+    border: 1px solid #999;
+    width: 380px;
+    max-width: 100%;
+    font-family: Georgia, serif;
+  }
+  input[type="text"]:focus {
+    outline: 1px solid #9945FF;
+  }
+  button {
+    font-size: 14px;
+    padding: 3px 12px;
+    font-family: Georgia, serif;
+    border: 1px solid #999;
+    background: #f0f0f0;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #e0e0e0;
+  }
+  button:disabled {
+    color: #999;
+    cursor: not-allowed;
+  }
+  #captcha-box {
+    border: 2px solid #c0c0c0;
+    background: #ffffcc;
+    padding: 15px;
+    margin: 15px 0;
+    display: inline-block;
+  }
+  #captcha-question {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+  #captcha-answer {
+    font-size: 18px;
+    padding: 3px;
+    width: 80px;
+    border: 1px solid #999;
+    font-family: Georgia, serif;
+  }
+  #message {
+    color: green;
+    font-weight: bold;
+    margin: 15px 0;
+  }
+  #message.error {
+    color: red;
+  }
+  code {
+    background: #f0f0f0;
+    padding: 2px 5px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    word-break: break-all;
+  }
+  .tx-link {
+    font-size: 12px;
+    word-break: break-all;
+  }
+  .deposit-addr {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    background: #f0f0f0;
+    padding: 2px 4px;
+    word-break: break-all;
+  }
 </style>
 </head>
 <body>
 
-<nav>
-  <div class="nav-brand">
-    <img src="logo.png" alt="Solana Chest"/>
-    Solana Chest
-  </div>
-  <div class="nav-right">
-    <div class="net-badge"><div class="net-dot"></div> Mainnet</div>
-    <span id="sol-price" style="font-size:12px"></span>
-  </div>
-</nav>
+<div id="container">
+  <div id="sidebar">
+    <img id="chest-img" src="logo.png" alt="Solana Chest">
 
-<div class="page">
+    <p>
+      <b><span id="balance">...</span> SOL</b><br>
+      available
+    </p>
 
-  <!-- HERO -->
-  <div class="hero">
-    <img class="hero-logo" src="logo.png" alt="Solana Chest" onclick="wobble(this)"/>
-    <span class="pill">Free SOL · On-Chain</span>
-    <h1>The <span class="gold">Solana Chest</span></h1>
-    <p>Solve the riddle, enter your wallet, and crack open the chest for free SOL.</p>
-    <div class="hero-amount">⚡ 0.001 SOL per crack</div>
-    <p style="font-size:12px;color:var(--ink-dim);margin-top:4px">10 minute cooldown per wallet</p>
+    <p>
+      <b>Other Sites:</b><br>
+      <a href="https://solana.com">Solana.com</a><br>
+      <a href="https://phantom.app">Phantom Wallet</a><br>
+      <a href="https://solscan.io">Solscan</a>
+    </p>
   </div>
 
-  <!-- CLAIM CARD -->
-  <div class="card" id="claim-card">
+  <div id="main">
+    <h1>Free Solana!</h1>
+
+    <h2>Get Solana from the Solana Chest</h2>
+
+    <p>
+      I'm giving away <b>0.005 SOL</b> per visitor; just solve the "captcha"
+      then enter your Solana Receiving address and press Open Chest:
+    </p>
 
     <div id="form-state">
-      <div class="field">
-        <label>Your Solana Wallet</label>
-        <input id="wallet" type="text" placeholder="Paste your Solana address..." oninput="validateWallet(this)" autocomplete="off"/>
+      <div id="captcha-box">
+        <div id="captcha-question">- + - = ?</div>
+        <input type="text" id="captcha-answer" placeholder="?" autocomplete="off">
+        <button onclick="newCaptcha()" title="New question">new</button>
       </div>
 
-      <div class="field">
-        <label>Prove you're not a goblin</label>
-        <div class="captcha-row">
-          <div class="captcha-q" id="captcha-q" title="Math challenge">—</div>
-          <input class="captcha-ans" id="captcha-ans" type="number" placeholder="?"/>
-          <button class="refresh-btn" onclick="newCaptcha()" title="New question" type="button">↻</button>
-        </div>
-      </div>
+      <p>
+        Your Solana Address:<br>
+        <input type="text" id="wallet" placeholder="Enter your Solana address" autocomplete="off">
+      </p>
 
-      <button class="claim-btn" id="claim-btn" onclick="claim()">
-        🗝️ Open the Chest
-      </button>
-      <div class="error-text" id="error-msg"></div>
+      <p>
+        <button id="claim-btn" onclick="claim()">Open Chest</button>
+      </p>
     </div>
 
-    <div class="loading-state" id="loading-state">
-      <div class="spinner"></div>
-      <p>Unlocking the chest...</p>
+    <div id="loading-state" style="display:none">
+      <p><b>Opening the chest...</b></p>
     </div>
 
-    <div class="success-state" id="success-state">
-      <div class="success-icon">✓</div>
-      <h3>0.001 SOL Looted!</h3>
-      <p id="success-wallet"></p>
-      <a class="tx-link" id="tx-link" href="#" target="_blank">View transaction →</a>
-      <button class="claim-again-btn" onclick="resetForm()">← Come back in 10 minutes</button>
+    <div id="success-state" style="display:none">
+      <p id="message">0.005 SOL sent!</p>
+      <p>Sent to: <code id="success-wallet"></code></p>
+      <p>Transaction: <a id="tx-link" class="tx-link" href="#" target="_blank"></a></p>
+      <p><button onclick="resetForm()">Back</button> <small>(10 minute cooldown)</small></p>
     </div>
 
+    <p id="error-msg" style="color:red;font-weight:bold;display:none"></p>
+
+    <h2>What is Solana?</h2>
+    <p>
+      Solana is a high-performance blockchain. It's fast, cheap, and used by millions of people worldwide.
+      Visit the <a href="https://solana.com" target="_blank">Solana.com</a> website for all the geeky details.
+    </p>
+
+    <h2>How do I get a Solana Receiving Address?</h2>
+    <p>
+      Download and install a wallet like <a href="https://phantom.app" target="_blank">Phantom</a>.
+      Your wallet address will be shown at the top - it's a long string starting with a letter or number.
+    </p>
+
+    <h2>I've got Solana; how can I help?</h2>
+    <p>
+      Send SOL to the chest at address <span class="deposit-addr">3gqPgKMapxsh85ssnhfdcYEZHwhbtaeGoiE8V5KjeWfS</span>
+      and they'll be given away. It may take up to 30 minutes for your donation to be added to the amount available.
+    </p>
+
+    <h2>What's the catch?</h2>
+    <p>
+      No catch - I want Solana to be successful, so I created this little service to give you a few coins to start with.
+    </p>
+
+    <p>
+      -- <a href="https://x.com/ClawGrabSOL" target="_blank">claw</a>
+    </p>
   </div>
-
-  <!-- STATS -->
-  <div class="stats">
-    <div class="stat-box">
-      <div class="val" id="stat-sol">0.000</div>
-      <div class="lbl">SOL Looted</div>
-    </div>
-    <div class="stat-box">
-      <div class="val" id="stat-claims">0</div>
-      <div class="lbl">Chests Cracked</div>
-    </div>
-  </div>
-
-  <!-- DEPOSIT -->
-  <div class="deposit">
-    <div class="deposit-header">⚒️ Refill the Chest</div>
-    <div class="deposit-card">
-      <span class="deposit-addr" id="chest-addr" title="Click to copy">3gqPgKMapxsh85ssnhfdcYEZHwhbtaeGoiE8V5KjeWfS</span>
-      <button class="deposit-copy" onclick="copyChest()">Copy</button>
-    </div>
-  </div>
-
-  <!-- RECENT -->
-  <div class="recent">
-    <div class="recent-header">Recent Cracks</div>
-    <div class="recent-list" id="recent-list">
-      <div class="recent-item" style="color:var(--ink-dim);justify-content:center">No cracks yet — be the first</div>
-    </div>
-  </div>
-
 </div>
-
-<div class="toast" id="toast"></div>
-
-<footer>
-  <p>Solana Chest · Powered by <a href="https://solana.com" target="_blank" rel="noopener">Solana</a></p>
-  <div class="divider">·</div>
-  <p><a href="https://solscan.io" target="_blank" rel="noopener">Solscan</a> · 0.001 SOL per crack · 10 min cooldown</p>
-</footer>
 
 <script>
 let captchaAnswer = 0;
-let lastTx = '';
-const recentClaims = JSON.parse(localStorage.getItem('solana_chest_recent') || '[]');
-let totalSol = parseFloat(localStorage.getItem('solana_chest_total') || '0');
-let totalClaims = parseInt(localStorage.getItem('solana_chest_claims') || '0');
 
 newCaptcha();
-updateStats();
-renderRecent();
-fetchPrice();
+fetchBalance();
 
 function newCaptcha() {
   const a = Math.floor(Math.random() * 12) + 1;
   const b = Math.floor(Math.random() * 10) + 1;
   const useAdd = Math.random() > 0.4;
-  captchaAnswer = useAdd ? a + b : Math.max(a,b) - Math.min(a,b);
-  const qa = useAdd ? a : Math.max(a,b);
-  const qb = useAdd ? b : Math.min(a,b);
-  document.getElementById('captcha-q').textContent = `${qa} ${useAdd ? '+' : '−'} ${qb} = ?`;
-  document.getElementById('captcha-ans').value = '';
+  captchaAnswer = useAdd ? a + b : Math.max(a, b) - Math.min(a, b);
+  const qa = useAdd ? a : Math.max(a, b);
+  const qb = useAdd ? b : Math.min(a, b);
+  document.getElementById('captcha-question').textContent =
+    qa + ' ' + (useAdd ? '+' : '-') + ' ' + qb + ' = ?';
+  document.getElementById('captcha-answer').value = '';
 }
 
-function validateWallet(el) {
-  const v = el.value.trim();
-  el.className = v.length >= 32 && v.length <= 44 && /^[1-9A-HJ-NP-Za-km-z]+$/.test(v)
-    ? 'valid' : v.length > 0 ? 'error' : '';
+function setState(s) {
+  document.getElementById('form-state').style.display = s === 'form' ? 'block' : 'none';
+  document.getElementById('loading-state').style.display = s === 'loading' ? 'block' : 'none';
+  document.getElementById('success-state').style.display = s === 'success' ? 'block' : 'none';
+}
+
+function showError(msg) {
+  const el = document.getElementById('error-msg');
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+
+function hideError() {
+  document.getElementById('error-msg').style.display = 'none';
+}
+
+function resetForm() {
+  setState('form');
+  document.getElementById('wallet').value = '';
+  hideError();
+  newCaptcha();
 }
 
 async function claim() {
+  hideError();
   const wallet = document.getElementById('wallet').value.trim();
-  const ans = parseInt(document.getElementById('captcha-ans').value);
-  const errEl = document.getElementById('error-msg');
-  errEl.className = 'error-text';
+  const ans = parseInt(document.getElementById('captcha-answer').value);
 
   if (!wallet || wallet.length < 32 || wallet.length > 44 || !/^[1-9A-HJ-NP-Za-km-z]+$/.test(wallet)) {
-    return showError('Enter a valid Solana wallet address');
+    return showError('Please enter a valid Solana address.');
   }
   if (isNaN(ans) || ans !== captchaAnswer) {
-    showError('Wrong answer — the goblins win this round');
-    newCaptcha(); return;
+    showError('Wrong captcha answer. Try again.');
+    newCaptcha();
+    return;
   }
 
   setState('loading');
@@ -541,119 +280,44 @@ async function claim() {
     const res = await fetch('/api/claim', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ wallet, amount: 0.001, captcha: ans, captchaAnswer })
+      body: JSON.stringify({ wallet, amount: 0.005, captcha: ans, captchaAnswer })
     });
-
     const data = await res.json();
 
     if (!res.ok || data.error) {
       setState('form');
-      showError(data.error || 'Chest jammed — try again');
-      newCaptcha(); return;
+      showError(data.error || 'Claim failed. Please try again.');
+      newCaptcha();
+      return;
     }
 
-    lastTx = data.signature;
     setState('success');
-    document.getElementById('success-wallet').textContent = `Sent to ${wallet.slice(0,6)}…${wallet.slice(-6)}`;
+    document.getElementById('success-wallet').textContent = wallet;
     const link = document.getElementById('tx-link');
-    link.href = `https://solscan.io/tx/${data.signature}`;
-    link.textContent = `TX: ${data.signature.slice(0,20)}…`;
-
-    totalSol += 0.001; totalClaims += 1;
-    localStorage.setItem('solana_chest_total', totalSol);
-    localStorage.setItem('solana_chest_claims', totalClaims);
-    updateStats();
-
-    recentClaims.unshift({ wallet, time: Date.now() });
-    if (recentClaims.length > 8) recentClaims.pop();
-    localStorage.setItem('solana_chest_recent', JSON.stringify(recentClaims));
-    renderRecent();
-  } catch(e) {
+    link.href = 'https://solscan.io/tx/' + data.signature;
+    link.textContent = data.signature;
+    fetchBalance();
+  } catch (e) {
     setState('form');
-    showError('Connection error — try again');
+    showError('Connection error. Please try again.');
     newCaptcha();
   }
 }
 
-function setState(s) {
-  document.getElementById('form-state').style.display = s === 'form' ? 'block' : 'none';
-  document.getElementById('loading-state').className  = s === 'loading' ? 'loading-state show' : 'loading-state';
-  document.getElementById('success-state').className  = s === 'success' ? 'success-state show' : 'success-state';
-}
-
-function resetForm() {
-  setState('form');
-  document.getElementById('wallet').value = '';
-  document.getElementById('wallet').className = '';
-  newCaptcha();
-  document.getElementById('error-msg').className = 'error-text';
-}
-
-function showError(msg) {
-  const el = document.getElementById('error-msg');
-  el.textContent = msg;
-  el.className = 'error-text show';
-}
-
-function updateStats() {
-  document.getElementById('stat-sol').textContent = totalSol.toFixed(3);
-  document.getElementById('stat-claims').textContent = totalClaims;
-}
-
-function renderRecent() {
-  const el = document.getElementById('recent-list');
-  if (!recentClaims.length) {
-    el.innerHTML = '<div class="recent-item" style="color:var(--ink-dim);justify-content:center">No cracks yet — be the first</div>';
-    return;
-  }
-  el.innerHTML = recentClaims.map(c => {
-    const ago = Math.floor((Date.now() - c.time) / 60000);
-    const t = ago < 1 ? 'Just now' : ago < 60 ? `${ago}m ago` : `${Math.floor(ago/60)}h ago`;
-    return `<div class="recent-item">
-      <span class="recent-wallet">${c.wallet.slice(0,8)}…${c.wallet.slice(-8)}</span>
-      <span class="recent-sol">+0.001 SOL</span>
-      <span class="recent-time">${t}</span>
-    </div>`;
-  }).join('');
-}
-
-async function fetchPrice() {
+async function fetchBalance() {
   try {
-    const r = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=solana&vs_currencies=usd');
+    const r = await fetch('/api/balance');
     const d = await r.json();
-    if (d?.solana?.usd) document.getElementById('sol-price').textContent = `SOL $${d.solana.usd.toFixed(2)}`;
-  } catch {}
+    if (typeof d.balance === 'number') {
+      document.getElementById('balance').textContent = d.balance.toFixed(4);
+    } else {
+      document.getElementById('balance').textContent = '?';
+    }
+  } catch {
+    document.getElementById('balance').textContent = '?';
+  }
 }
-
-function showToast(msg){
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => t.classList.remove('show'), 1500);
-}
-
-function copyChest() {
-  const addr = document.getElementById('chest-addr').textContent.trim();
-  const fallback = () => {
-    const ta = document.createElement('textarea');
-    ta.value = addr; document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); showToast('Address copied'); } catch { showToast('Copy failed'); }
-    document.body.removeChild(ta);
-  };
-  if (navigator.clipboard && window.isSecureContext !== false) {
-    navigator.clipboard.writeText(addr).then(() => showToast('Address copied'), fallback);
-  } else fallback();
-}
-
-document.getElementById('chest-addr').addEventListener('click', copyChest);
-
-function wobble(el) {
-  el.style.transform = 'rotate(-10deg) scale(1.1)';
-  setTimeout(() => el.style.transform = '', 300);
-}
-
-setInterval(fetchPrice, 60000);
 </script>
+
 </body>
 </html>

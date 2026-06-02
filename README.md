@@ -1,8 +1,8 @@
-# Solana Chest 🗝️
+# Solana Chest
 
-Crack open the chest for free SOL on Solana mainnet.
+Free SOL on Solana mainnet. Retro BTC-faucet style.
 
-- **0.001 SOL** per crack
+- **0.005 SOL** per claim
 - **10 min** cooldown per wallet + IP
 - Captcha-gated
 - Refill the chest at `3gqPgKMapxsh85ssnhfdcYEZHwhbtaeGoiE8V5KjeWfS`

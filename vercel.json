@@ -1,6 +1,7 @@
 {
   "rewrites": [
     { "source": "/api/claim", "destination": "/api/claim" },
+    { "source": "/api/balance", "destination": "/api/balance" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
